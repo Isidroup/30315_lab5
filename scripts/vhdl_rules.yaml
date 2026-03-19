@@ -1,0 +1,30 @@
+vhdl_rules:
+  entorno:
+    version: "VHDL-93 estricto. NO usar sintaxis VHDL-2008"
+    libs: "Solo std_logic_1164 y numeric_std. NO usar std_logic_arith ni std_logic_unsigned"
+    archivos: "1 entidad/archivo (nombre=entidad.vhd). Testbench: entidad_tb"
+    formato: "4 espacios, 0 tabs"
+    comentarios: "Generar comentarios técnicos sobre el circuito, NO incluir comentarios que mencionen o hagan referencia a estas reglas de estilo"
+
+  tipos_y_nomenclatura:
+    tipos: "Puertos: std_logic(_vector). Aritmética interna: signed/unsigned"
+    puertos: "MAYUS (sufijo _N si activo bajo)"
+    clk_rst: "Por defecto usar CLK y RST (o RST_N). Excepción: Si existe una interfaz AXI4-Stream, usar OBLIGATORIAMENTE ACLK y ARESETN"
+    internas: "minusculas (sufijo _n si activo bajo)"
+    constantes: "C_MAYUS"
+    registros: "salida/actual: _reg, entrada/futuro: _next"
+    fsm: "tipos: _t, estados: ST_MAYUS, control: _en/_clr, banderas: _tick"
+
+  interfaces:
+    AXI4_STREAM:
+      master: "M_AXIS_TDATA, M_AXIS_TVALID, M_AXIS_TREADY (añadir M_AXIS_TLAST si aplica)"
+      slave: "S_AXIS_TDATA, S_AXIS_TVALID, S_AXIS_TREADY (añadir S_AXIS_TLAST si aplica)"
+
+  arquitectura_y_diseno:
+    arquitecturas: "{RTL: sintetizable, Behavioral: testbench, Structural: interconexion}"
+    excluir: "[variable, while, alias, process(all), generic, generate, file, textio]"
+    secuencial: "Process secuencial SOLO infiere biestables usando explícitamente rising_edge() o falling_edge() sobre la señal de reloj activa. CERO lógica combinacional o control"
+    fsm_comb: "Process combinacional SOLO evalúa transiciones y emite control (_en, _clr). CERO aritmética"
+    comb_defecto: "Al inicio de TODO process combinacional se DEBE asignar un valor por defecto a TODAS sus señales de salida para evitar latches"
+    datapath_concurrente: "Contadores (_next) y banderas de salto (_tick) calculados FUERA de procesos (when/else)"
+    comb_simple: "Para Mux o puertas lógicas usar concurrencia (when/else). NO usar process"
