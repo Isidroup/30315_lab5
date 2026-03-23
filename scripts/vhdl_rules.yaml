@@ -9,11 +9,11 @@ vhdl_rules:
   tipos_y_nomenclatura:
     tipos: "Puertos: std_logic(_vector). Aritmética interna: signed/unsigned"
     puertos: "MAYUS (sufijo _N si activo bajo)"
-    clk_rst: "Por defecto usar CLK y RST (o RST_N). Excepción: Si existe una interfaz AXI4-Stream, usar OBLIGATORIAMENTE ACLK y ARESETN"
+    clk_rst: "Por defecto usar CLK y RST (activo alto). Si es activo bajo: RST_N. Excepción AXI4-Stream: Usar OBLIGATORIAMENTE ACLK y ARESETN (activo bajo)."
     internas: "minusculas (sufijo _n si activo bajo)"
     constantes: "C_MAYUS"
     registros: "salida/actual: _reg, entrada/futuro: _next"
-    fsm: "tipos: _t, estados: ST_MAYUS, control: _en/_clr, banderas: _tick"
+    control: "Sufijos para control síncrono: _en (habilitar/incrementar), _load (cargar), _shift (desplazar), _clr (borrado síncrono). La señal de reset principal asíncrona (RST/RST_N) no usa sufijo. Banderas: _tick. Tipos FSM: _t. Estados FSM: ST_MAYUS."
 
   interfaces:
     AXI4_STREAM:
@@ -22,9 +22,12 @@ vhdl_rules:
 
   arquitectura_y_diseno:
     arquitecturas: "{RTL: sintetizable, Behavioral: testbench, Structural: interconexion}"
-    excluir: "[variable, while, alias, process(all), generic, generate, file, textio]"
+    excluir: "[variable, while, alias, process(all), generic, generate, file, textio, procedure, function]"
+    instanciacion: "NO usar instanciación directa (ej. entity work.modulo). Usar OBLIGATORIAMENTE declaración de 'component' antes del begin + instanciación clásica."
+    reset_impl: "El reset será asíncrono y, por defecto, activo en alto (RST). Se implementa al inicio del process secuencial, antes de la condición de reloj."
     secuencial: "Process secuencial SOLO infiere biestables usando explícitamente rising_edge() o falling_edge() sobre la señal de reloj activa. CERO lógica combinacional o control"
     fsm_comb: "Process combinacional SOLO evalúa transiciones y emite control (_en, _clr). CERO aritmética"
+    comb_sensibilidad: "La lista de sensibilidad de un proceso combinacional DEBE incluir TODAS las señales que se leen en su interior."
     comb_defecto: "Al inicio de TODO process combinacional se DEBE asignar un valor por defecto a TODAS sus señales de salida para evitar latches"
     datapath_concurrente: "Contadores (_next) y banderas de salto (_tick) calculados FUERA de procesos (when/else)"
     comb_simple: "Para Mux o puertas lógicas usar concurrencia (when/else). NO usar process"

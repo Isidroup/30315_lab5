@@ -40,7 +40,7 @@ set_false_path -to [get_ports TX]
 # como logica combinacional en la entrada D.
 # Esto mejora la calidad del routeado y mantiene el control de, carga lo mas
 # cerca posible de los biestables.
-set_property EXTRACT_ENABLE "yes" [get_cells -hierarchical {si_reg_reg* sq_reg_reg*}]
+set_property EXTRACT_ENABLE "yes" [get_cells -hierarchical {si_reg* sq_reg*}]
 
 # 5. Caminos Multicycle en los registros si/sq
 # Los registros `si_reg_reg*` y `sq_reg_reg*` pertenecen a una parte del diseno
@@ -51,8 +51,8 @@ set_property EXTRACT_ENABLE "yes" [get_cells -hierarchical {si_reg_reg* sq_reg_r
 # el requisito temporal cuando la transferencia funcional entre registros ocurre
 # a un ritmo inferior al del reloj maestro.
 set_multicycle_path 10   -setup \
-    -from [get_cells -hierarchical {si_reg_reg* sq_reg_reg*}] \
-    -to   [get_cells -hierarchical {si_reg_reg* sq_reg_reg*}]
+    -from [get_cells -hierarchical {si_reg_reg* sq_reg*}] \
+    -to   [get_cells -hierarchical {si_reg_reg* sq_reg*}]
 
 # La restriccion de `hold` asociada debe ajustarse a `N-1` ciclos para mantener
 # coherente el analisis temporal tras aplicar el multicycle de `setup`.
@@ -61,8 +61,8 @@ set_multicycle_path 10   -setup \
 # Asi se evita que Vivado interprete incorrectamente la ventana de captura y se
 # conserva un analisis consistente de estos mismos caminos multicycle.
 set_multicycle_path 9 -hold \
-    -from [get_cells -hierarchical {si_reg_reg* sq_reg_reg*}] \
-    -to   [get_cells -hierarchical {si_reg_reg* sq_reg_reg*}]
+    -from [get_cells -hierarchical {si_reg* sq_reg*}] \
+    -to   [get_cells -hierarchical {si_reg* sq_reg*}]
 
 # --------------------------------------------------------------------------------
 # RESUMEN DE ESTRATEGIA:
