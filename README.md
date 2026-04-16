@@ -37,8 +37,10 @@ El diseño sigue un enfoque estrictamente modular con alta cohesión y bajo acop
 │   └── 02_basys3_io.xdc          # Mapeo de I/O Basys3
 ├── rtl/                          # Código RTL
 ├── sim/                          # Simulación
-├── scripts/                      # Scripts de automatización
+├── prompts/                      # Prompts para generación con IA
 │   ├── vhdl_rules.yaml           # Reglas de codificaciónVHDL
+│   └── prompts_lab5.md           # Prompts específicos para el laboratorio
+├── scripts/                      # Scripts de automatización
 │   ├── lab.tcl                   # Script TCL para crear proyecto Vivado
 │   └── lab_win.tcl               # Script TCL para crear proyecto Vivado (windows)
 └── vivado/                       # Proyecto Vivado (generado)
